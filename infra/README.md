@@ -14,6 +14,10 @@ different isolation requirements from everything else.
 | Artifacts | Cloudflare R2 or S3 |
 
 Standard twelve-factor deploys. Nothing here executes untrusted code.
+The Render API service builds the `sdlc-admin` workspace; its build filter
+ignores frontend-only changes under `sdlc-ui/` so they do not trigger an API
+autodeploy. Render still checks out the repository; the frontend is deployed
+separately on Vercel.
 
 ## Sandbox tier — Docker on an isolated worker
 
@@ -40,7 +44,7 @@ Configure these environment variables on the API/worker service:
 | Variable | Value |
 |---|---|
 | `GITHUB_ACTIONS_WORKER_ENABLED` | `true` |
-| `GITHUB_ACTIONS_WORKER_REPOSITORY` | `OWNER/SDLC-Agent` |
+| `GITHUB_ACTIONS_WORKER_REPOSITORY` | `ReddyUgesh-Fullstack/SDLC-Agents` |
 | `GITHUB_ACTIONS_WORKER_WORKFLOW` | `sdlc-worker.yml` (default) |
 | `GITHUB_ACTIONS_WORKER_REF` | Branch containing the workflow (default `main`) |
 | `GITHUB_ACTIONS_WORKER_TOKEN` | Fine-grained token scoped to the worker repository with **Actions: write** |
@@ -54,10 +58,10 @@ queued indefinitely. Stopped runners are recovered and redispatched only when
 the fix has not started; inspect the repository branch before retrying a run
 that had already begun.
 
-In the **SDLC-Agent repository's** Actions settings, add the following. These
-are for the worker repository, not the target repositories being fixed. Use
-the same database and encryption key ring as the API so stored connections can
-be read.
+In `ReddyUgesh-Fullstack/SDLC-Agents` → **Settings → Secrets and variables →
+Actions**, add the following. These are for the worker repository, not the
+target repositories being fixed. Use the same database and encryption key ring
+as the API so stored connections can be read.
 
 | GitHub Actions secret | Purpose |
 |---|---|
@@ -81,8 +85,9 @@ Add matching non-secret Actions **variables** for the settings you use:
 and any customized run/sandbox limits (`SDLC_RUN_*`, `SDLC_SANDBOX_*`,
 `SDLC_JOB_BACKOFF_*`, `SDLC_WORKER_LEASE_SECONDS`). Defaults in the workflow
 match the application defaults; if you change limits or the lease on Render,
-set the same values here. Set only the provider configuration you use.
-`SDLC_APP_PUBLIC_URL` defaults to the current Render API URL if omitted.
+set the same values here. Set only the provider configuration you use. Set
+`SDLC_APP_PUBLIC_URL` to `https://sdlc-agents.onrender.com` (the workflow uses
+this as its fallback).
 
 NVIDIA models use the `OPENAI_COMPATIBLE_*` settings and appear in chat as
 `oc:<model>`. Set `SDLC_AGENT_CHAT_MODEL` or `SDLC_AGENT_FIX_MODEL` to the exact
