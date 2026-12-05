@@ -5,6 +5,14 @@ services:
     region: singapore
     plan: 1c-2g
     branch: main
+    buildFilter:
+      paths:
+        - sdlc-admin/**
+        - package.json
+        - package-lock.json
+        - tsconfig.base.json
+      ignoredPaths:
+        - sdlc-ui/**
     numInstances: 1
     buildCommand: npm ci --workspace sdlc-admin --include-workspace-root --include=dev --no-audit --no-fund && npm run build --workspace sdlc-admin
     startCommand: APP_FRONTEND_URL="$CORS_ORIGINS" APP_PUBLIC_URL="${APP_PUBLIC_URL:-$RENDER_EXTERNAL_URL}" npm run start --workspace sdlc-admin

@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 330
     env:
       ENVIRONMENT: production
-      APP_PUBLIC_URL: ${{ vars.SDLC_APP_PUBLIC_URL || 'https://sdlc-agent-api.onrender.com' }}
+      APP_PUBLIC_URL: ${{ vars.SDLC_APP_PUBLIC_URL || 'https://sdlc-agents.onrender.com' }}
       DATABASE_URL: ${{ secrets.SDLC_DATABASE_URL }}
       SECURITY_ENCRYPTION_KEY: ${{ secrets.SDLC_SECURITY_ENCRYPTION_KEY }}
       SECURITY_PREVIOUS_ENCRYPTION_KEYS: ${{ secrets.SDLC_SECURITY_PREVIOUS_ENCRYPTION_KEYS }}
